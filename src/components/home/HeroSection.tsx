@@ -5,11 +5,18 @@ export function HeroSection() {
   return (
     <section className="relative w-full overflow-hidden bg-[#103222]">
       <div className="relative min-h-[78vh] w-full lg:min-h-[86vh]">
-        <img
-          src="/images/hero-editorial.jpg"
-          alt="Trisheya Fall Winter Hand-Embroidered Editorial"
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/images/hero-editorial.jpg"
+          aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover object-center"
-        />
+        >
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
         {/* Sculpted Editorial Contrast Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#103222]/85 via-[#103222]/45 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#103222]/75 via-transparent to-black/15" />
