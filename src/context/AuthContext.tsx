@@ -13,7 +13,7 @@ interface AuthContextValue {
   guestWishlist: string[];
   isWishlisted: (productId: string) => boolean;
   toggleWishlist: (productId: string) => Promise<void>;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<User>;
   register: (payload: {
     name: string;
     email: string;
@@ -60,10 +60,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem(GUEST_WISHLIST_KEY, JSON.stringify(guestWishlist));
   }, [guestWishlist]);
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string): Promise<User> => {
     const res = await loginUserApi({ email, password });
     localStorage.setItem(TOKEN_KEY, res.token);
     setUser(res.user);
+    return res.user;
   };
 
   const register = async (payload: {

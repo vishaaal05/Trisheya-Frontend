@@ -81,6 +81,14 @@ export function AccountPage() {
               >
                 Saved Wishlist ({user.wishlist.length})
               </Link>
+              {user.role === 'ADMIN' && (
+                <Link
+                  to="/admin"
+                  className="mt-3 block bg-[#17452F] py-2.5 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B39458] hover:bg-[#103222]"
+                >
+                  Open Admin Studio
+                </Link>
+              )}
             </div>
           </div>
 

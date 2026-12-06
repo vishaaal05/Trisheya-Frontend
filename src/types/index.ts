@@ -73,8 +73,41 @@ export interface User {
   name: string;
   email: string;
   phone?: string;
+  role?: 'CUSTOMER' | 'ADMIN';
   wishlist: string[];
   createdAt: string;
+}
+
+export interface AdminStatsResponse {
+  metrics: {
+    totalRevenue: number;
+    totalOrders: number;
+    totalProducts: number;
+    totalCustomers: number;
+    totalSubscribers: number;
+  };
+  lowStockVariants: {
+    productId: string;
+    productName: string;
+    slug: string;
+    size: SizeOption;
+    stock: number;
+  }[];
+  recentOrders: Order[];
+}
+
+export interface AdminProduct extends Product {
+  totalStock: number;
+  ordersCount: number;
+}
+
+export interface AdminPromo {
+  id: string;
+  code: string;
+  discountPercent: number;
+  minOrder: number;
+  label: string;
+  isActive: boolean;
 }
 
 export interface ShippingAddress {

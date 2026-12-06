@@ -155,6 +155,11 @@ export function Footer() {
                 14-Day Easy Exchanges
               </a>
             </li>
+            <li>
+              <Link to="/admin/login" className="text-[#B39458] hover:underline">
+                Admin Studio
+              </Link>
+            </li>
           </ul>
         </div>
 

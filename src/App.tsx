@@ -16,6 +16,8 @@ import { HomePage } from './pages/HomePage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ShopPage } from './pages/ShopPage';
 import { WishlistPage } from './pages/WishlistPage';
+import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
+import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -28,6 +30,19 @@ function ScrollToTop() {
 function AppShell() {
   const [searchOpen, setSearchOpen] = useState(false);
   const { toastMessage } = useCart();
+  const { pathname } = useLocation();
+
+  if (pathname.startsWith('/admin')) {
+    return (
+      <>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
+        </Routes>
+      </>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F7F3EA] text-[#17452F]">
